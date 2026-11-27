@@ -7,9 +7,9 @@ pipeline {
         disableConcurrentBuilds()
         ansiColor('Xterm')
     }
-    environment {
-        def appVersion = ''
-    }
+    // environment {
+        // def appVersion = ''
+    // }
     stages {
         stage('test') {
             steps {
