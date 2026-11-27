@@ -38,11 +38,19 @@ pipeline {
                 """
             }
         }
+        stage('Build') {
+            steps {
+                sh """
+                 zip -r backend.${env.appVersion}.zip * -x Jenkinsfile -x backend.${env.appVersion}.zip
+                 ls -ltr
+                """
+            }
+        }
     }
     post {
         always {
             echo 'I will always run'
-            // deleteDir()
+            deleteDir()
         }
         success {
             echo 'I will run, when it is success'
