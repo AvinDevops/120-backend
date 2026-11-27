@@ -16,11 +16,19 @@ pipeline {
                 """
             }
         }
+        stage('read the version') {
+            steps {
+                def packageJson = readJSON file: 'package.json'
+                def appVersion == packageJson.version
+                echo "application version : $appVersion"
+            }
+        }
         stage('Install Dependencies') {
             steps {
                 sh """
                  npm install
                  ls -ltr
+                 echo "application version: $appVersion"
                 """
             }
         }
@@ -28,7 +36,7 @@ pipeline {
     post {
         always {
             echo 'I will always run'
-            // deleteDir()
+            deleteDir()
         }
         success {
             echo 'I will run, when it is success'
