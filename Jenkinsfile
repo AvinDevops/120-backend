@@ -23,8 +23,8 @@ pipeline {
             steps {
                 script {
                     def packageJson = readJSON file: 'package.json'
-                    env.appVersion = packageJson.version
-                    echo "application version : ${env.appVersion}"
+                    appVersion = packageJson.version
+                    echo "application version : $appVersion"
                 }
                 
             }
