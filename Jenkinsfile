@@ -8,7 +8,7 @@ pipeline {
         ansiColor('Xterm')
     }
     environment {
-        def appVersion = ''
+        appVersion = ''
     }
     stages {
         stage('test') {
