@@ -9,9 +9,6 @@ pipeline {
         disableConcurrentBuilds()
         ansiColor('Xterm')
     }
-    environment {
-         appVersion = ''
-    }
     stages {
         stage('test') {
             steps {
