@@ -8,7 +8,7 @@ pipeline {
         ansiColor('Xterm')
     }
     environment {
-        appVersion = ''
+        def appVersion = ''
     }
     stages {
         stage('test') {
@@ -34,7 +34,7 @@ pipeline {
                 sh """
                  npm install
                  ls -ltr
-                 echo "application version: ${appVersion}"
+                 echo "application version: $appVersion"
                 """
             }
         }
