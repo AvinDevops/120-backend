@@ -23,8 +23,8 @@ pipeline {
             steps {
                 script {
                     def packageJson = readJSON file: 'package.json'
-                    def appVersion = packageJson.version
-                    echo "application version : $appVersion"
+                    env.appVersion = packageJson.version
+                    echo "application version : ${env.appVersion}"
                 }
                 
             }
@@ -34,7 +34,7 @@ pipeline {
                 sh """
                  npm install
                  ls -ltr
-                 echo "application version: $appVersion"
+                 echo "application version: ${env.appVersion}"
                 """
             }
         }
