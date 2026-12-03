@@ -51,23 +51,24 @@ pipeline {
         }
         stage('Nexus Artifact Upload') {
             steps {
-                script {
-                      nexusArtifactUploader(
-                        nexusVersion: 'nexus3',
-                        protocol: 'http',
-                        nexusUrl: "${nexusUrl}",
-                        groupId: 'com.expense',
-                        version: "${env.appVersion}",
-                        repository: 'backend',
-                        credentialsId: 'nexus-auth',
-                        artifacts: [
-                        [artifactId: "backend",
-                        classifier: '',
-                        file: 'backend-' + "${env.appVersion}" + '.zip',
-                        type: 'zip']
-                        ]
-                    )
-                }
+                sh 'ls -la'
+                // script {
+                //       nexusArtifactUploader(
+                //         nexusVersion: 'nexus3',
+                //         protocol: 'http',
+                //         nexusUrl: "${nexusUrl}",
+                //         groupId: 'com.expense',
+                //         version: "${env.appVersion}",
+                //         repository: 'backend',
+                //         credentialsId: 'nexus-auth',
+                //         artifacts: [
+                //         [artifactId: "backend",
+                //         classifier: '',
+                //         file: 'backend-' + "${env.appVersion}" + '.zip',
+                //         type: 'zip']
+                //         ]
+                //     )
+                // }
             }
         }
     }
