@@ -9,6 +9,9 @@ pipeline {
         disableConcurrentBuilds()
         ansiColor('Xterm')
     }
+    environment {
+        nexusUrl = 'nexus.avinexpense.shop:8081'
+    }
     stages {
         stage('test') {
             steps {
@@ -44,6 +47,27 @@ pipeline {
                  zip -q -r backend.${env.appVersion}.zip * -x Jenkinsfile -x backend.${env.appVersion}.zip
                  ls -ltr
                 """
+            }
+        }
+        stage('Nexus Artifact Upload') {
+            steps {
+                script {
+                      nexusArtifactUploader(
+                        nexusVersion: 'nexus3',
+                        protocol: 'http',
+                        nexusUrl: "${nexusUrl}",
+                        groupId: 'com.expense',
+                        version: "${env.appVersion}",
+                        repository: 'backend',
+                        credentialsId: 'CredentialsId',
+                        artifacts: [
+                        [artifactId: "backend",
+                        classifier: '',
+                        file: 'backend-' + "${env.appVersion}" + '.zip',
+                        type: 'zip']
+                        ]
+                    )
+                }
             }
         }
     }
