@@ -59,7 +59,7 @@ pipeline {
                         groupId: 'com.expense',
                         version: "${env.appVersion}",
                         repository: 'backend',
-                        credentialsId: 'CredentialsId',
+                        credentialsId: 'nexus-auth',
                         artifacts: [
                         [artifactId: "backend",
                         classifier: '',
