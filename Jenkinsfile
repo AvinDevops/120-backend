@@ -44,31 +44,31 @@ pipeline {
         stage('Build') {
             steps {
                 sh """
-                 zip -q -r backend.${env.appVersion}.zip * -x Jenkinsfile -x backend.${env.appVersion}.zip
+                 zip -q -r backend-${env.appVersion}.zip * -x Jenkinsfile -x backend.${env.appVersion}.zip
                  ls -ltr
                 """
             }
         }
         stage('Nexus Artifact Upload') {
             steps {
-                sh 'ls -la'
-                // script {
-                //       nexusArtifactUploader(
-                //         nexusVersion: 'nexus3',
-                //         protocol: 'http',
-                //         nexusUrl: "${nexusUrl}",
-                //         groupId: 'com.expense',
-                //         version: "${env.appVersion}",
-                //         repository: 'backend',
-                //         credentialsId: 'nexus-auth',
-                //         artifacts: [
-                //         [artifactId: "backend",
-                //         classifier: '',
-                //         file: 'backend-' + "${env.appVersion}" + '.zip',
-                //         type: 'zip']
-                //         ]
-                //     )
-                // }
+                // sh 'ls -la'
+                script {
+                      nexusArtifactUploader(
+                        nexusVersion: 'nexus3',
+                        protocol: 'http',
+                        nexusUrl: "${nexusUrl}",
+                        groupId: 'com.expense',
+                        version: "${env.appVersion}",
+                        repository: 'backend',
+                        credentialsId: 'nexus-auth',
+                        artifacts: [
+                        [artifactId: "backend",
+                        classifier: '',
+                        file: 'backend-' + "${env.appVersion}" + '.zip',
+                        type: 'zip']
+                        ]
+                    )
+                }
             }
         }
     }
