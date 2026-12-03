@@ -44,7 +44,7 @@ pipeline {
         stage('Build') {
             steps {
                 sh """
-                 zip -q -r backend-${env.appVersion}.zip * -x Jenkinsfile -x backend.${env.appVersion}.zip
+                 zip -q -r backend-${env.appVersion}.zip * -x Jenkinsfile -x backend-${env.appVersion}.zip
                  ls -ltr
                 """
             }
