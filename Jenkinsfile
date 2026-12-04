@@ -13,14 +13,14 @@ pipeline {
         nexusUrl = 'nexus.avinexpense.shop:8081'
     }
     stages {
-        stage('test') {
-            steps {
-                sh """
-                 echo "this is test"
-                 ls -ltr
-                """
-            }
-        }
+        // stage('test') {
+        //     steps {
+        //         sh """
+        //          echo "this is test"
+        //          ls -ltr
+        //         """
+        //     }
+        // }
         stage('read the version') {
             steps {
                 script {
@@ -71,16 +71,16 @@ pipeline {
                 }
             }
         }
-        stage('Deploy') {
-            steps {
-                script {
-                    def params = [
-                        string(name: 'appVersion', value: "${env.appVersion}")
-                    ]
-                    build job: 'backend-deploy', parameters: params, wait: false
-                }
-            }
-        }
+        // stage('Deploy') {
+        //     steps {
+        //         script {
+        //             def params = [
+        //                 string(name: 'appVersion', value: "${env.appVersion}")
+        //             ]
+        //             build job: 'backend-deploy', parameters: params, wait: false
+        //         }
+        //     }
+        // }
     }
     post {
         always {
